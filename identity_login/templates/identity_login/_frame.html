@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="{{ identity.lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} — {{ identity.name }}</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{{ url_for('identity.static', filename='identity.css') }}">
+</head>
+<body>
+<main class="idl-card{% block wide %}{% endblock %}">
+    <p class="idl-brand">
+        <img src="{{ url_for('identity.static', filename='faber-logo-blue.svg') }}" alt="Faber Electronics" width="69" height="28">
+        <span>{{ identity.name }}</span>
+    </p>
+    {% block card %}{% endblock %}
+</main>
+</body>
+</html>

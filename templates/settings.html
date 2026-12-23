@@ -235,6 +235,15 @@
             </div>
         </div>
     </div>
+
+    <div class="card card-wide">
+        <div class="card-header">
+            {{ icon('link') }}
+            <h3 class="card-title">Identity Manager</h3>
+            <p class="card-subtitle">Signing in with one account for every Faber tool</p>
+        </div>
+        <div class="card-body">{% with hint_class = '', button_class = 'btn' %}{% include 'identity_login/_settings.html' %}{% endwith %}</div>
+    </div>
 </div>
 {% endblock %}
 

@@ -328,6 +328,22 @@ All configuration is managed through environment variables and [config.py](confi
 
 ---
 
+## Signing in (Faber Identity Manager)
+
+Off until someone turns it on; then everyone signs in at `https://fab-app02:51096` first (project
+FLASKIdentityManager). *Access* opens the tool, *Administrator* also Settings, the logs and the security audit.
+
+1. In the Identity Manager: **Tools > BOM Matcher > Settings**. Check the redirect addresses
+   (`https://fab-app02:50091/login/callback`, the same with `fab-app02.faber.local` and `192.168.10.14`) and make a
+   **New secret**.
+2. In a browser on the server itself: `https://localhost:50091/identity`. Paste the secret and **Turn on**.
+
+- The Identity Manager is down: signed-in people can go on for 15 minutes. Turn it off on that same page, on the server.
+- Open without signing in: `/health` and the audit reports, which the Tools Dashboard reads.
+- The switch and the address are in `identity.json`, the secret in the Windows Credential Manager of the service account.
+  A file that cannot be read counts as on.
+- `identity_login/` is a copy; change it in `FLASKIdentityManager/client` and run `scripts/copy_client.py` there.
+
 ## Matching Algorithm Details
 
 ### MPN Variant Generation

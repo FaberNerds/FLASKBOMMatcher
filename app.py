@@ -11,6 +11,7 @@ from logging.handlers import RotatingFileHandler
 from flask import Flask, jsonify, request
 from routes import register_blueprints
 from services import vulnerability_audit_service
+from identity_login import IdentityLogin
 import config
 
 # ---- Service Imports (pywin32) ----
@@ -100,6 +101,8 @@ app.config['UPLOAD_FOLDER'] = str(config.UPLOAD_FOLDER)
 
 use_https = os.environ.get('USE_HTTPS', 'false').lower() == 'true'
 app.config['SESSION_COOKIE_SECURE'] = use_https
+# Its own name: cookies are shared by all ports of a host, and more Faber tools run on this server
+app.config['SESSION_COOKIE_NAME'] = 'bommatcher_session'
 app.config['SESSION_COOKIE_HTTPONLY'] = True
 app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 
@@ -167,6 +170,20 @@ except Exception as e:
 
 # Register all blueprints
 register_blueprints(app)
+
+
+def _for_administrators(endpoint):
+    """Settings, logs and the audit. The Process page reads the package lists, so those stay open to everyone."""
+    return (endpoint.startswith(('settings.', 'logs.')) or endpoint in (
+        'pages.settings_page', 'pages.log_viewer', 'pages.security_audit')) and endpoint not in (
+            'settings.list_package_aliases', 'settings.list_package_tags')
+
+
+# Signing in through the Faber Identity Manager; off until someone turns it on at /identity
+IdentityLogin(app, client_id='bommatcher', name='BOM Matcher', home='pages.upload_page', keyring_service='BOMMatcher',
+              file=config.BASE_DIR / 'identity.json', admin=_for_administrators,
+              # The Tools Dashboard reads the audit reports without a login
+              public={'health_check', 'logs.security_audit_reports', 'logs.security_audit_report'})
 
 # Apply rate limits
 if limiter:

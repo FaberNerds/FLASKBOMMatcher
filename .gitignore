@@ -31,5 +31,8 @@ ssl2/
 *.md
 !README.md
 
+# Switch and address of the sign-in (identity_login)
+identity.json
+
 # Security audit reports (production data)
 security_audit/

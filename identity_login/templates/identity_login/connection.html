@@ -1,0 +1,30 @@
+{% extends "identity_login/_frame.html" %}
+{% block title %}{{ identity.text('title') }}{% endblock %}
+{% block wide %} wide{% endblock %}
+{% block card %}
+<h1>{{ identity.text('title') }}</h1>
+<p>
+    <span class="idl-badge{{ ' good' if enabled }}">{{ identity.text('on' if enabled else 'off') }}</span>
+    {% if enabled %}<span class="idl-badge {{ 'good' if connected else 'bad' }}">{{ identity.text('connected' if connected else 'no_connection') }}</span>{% endif %}
+</p>
+{% if error %}<p class="idl-notice bad" role="alert">{{ error }}</p>{% endif %}
+{% if why and not error %}<p class="idl-notice bad" role="status">{{ why }}</p>{% endif %}
+{% if done %}<p class="idl-notice good" role="status">{{ done }}</p>{% endif %}
+<p>{{ identity.text('on_text' if enabled else ('off_own' if identity.own_login else 'off_open')) }}</p>
+<form method="post" action="{{ url_for('identity.save') }}">
+    {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+    <label for="address">{{ identity.text('address') }}</label>
+    <input type="url" id="address" name="address" value="{{ address }}" autocomplete="off" required>
+    <label for="secret">{{ identity.text('secret') }}</label>
+    <input type="password" id="secret" name="secret" autocomplete="new-password" placeholder="{{ identity.text('saved' if has_secret else 'where') }}">
+    <p class="idl-actions">
+        <button class="idl-btn primary" name="switch" value="on">{{ identity.text('save' if enabled else 'turn_on') }}</button>
+        {% if enabled %}
+        <button class="idl-btn danger" name="switch" value="off">{{ identity.text('turn_off') }}</button>
+        <a class="idl-btn" href="{{ address }}" target="_blank" rel="noopener">{{ identity.text('open') }}</a>
+        {% endif %}
+    </p>
+</form>
+<p class="idl-hint">{{ identity.text('emergency_own' if identity.own_login else 'emergency_open') }}</p>
+<p class="idl-hint"><a href="{{ url_for(identity.home) }}">{{ identity.text('back') }}</a></p>
+{% endblock %}

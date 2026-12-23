@@ -1,0 +1,5 @@
+{# On the Settings page of a tool: is it on, and where to change it. Give button_class and hint_class. #}
+<p class="{{ hint_class|default('') }}"><strong>{{ identity.text('on' if identity.enabled() else 'off') }}.</strong>
+    {{ identity.text('on_text' if identity.enabled() else ('off_own' if identity.own_login else 'off_open')) }}
+    {% if not identity.own_login and not identity.enabled() %}{{ identity.text('from_server') }}{% endif %}</p>
+<p><a class="{{ button_class|default('btn') }}" href="{{ url_for('identity.connection') }}">{{ identity.text('title') }}</a></p>

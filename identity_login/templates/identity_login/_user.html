@@ -1,0 +1,10 @@
+{# In the masthead of a tool without a login of its own: who is signed in, and signing out #}
+{% set who = identity.current() if identity.enabled() else none %}
+{% if who %}
+<span class="idl-user">{{ who.name }}</span>
+<form method="post" action="{{ url_for('identity.logout') }}" class="idl-user-form">
+    {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+    <button type="submit" class="{{ button_class|default('btn') }}">{{ identity.text('sign_out') }}</button>
+</form>
+<script src="{{ url_for('identity.static', filename='identity.js') }}"></script>
+{% endif %}

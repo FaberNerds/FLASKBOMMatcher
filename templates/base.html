@@ -36,8 +36,9 @@
                 {% set on_bom = ep in ('pages.upload_page', 'pages.process_page') %}
                 <a href="{{ url_for('pages.upload_page') }}" {% if on_bom %}class="active" aria-current="page"{% endif %}>Upload</a>
                 <a href="{{ url_for('pages.history_page') }}" {% if ep == 'pages.history_page' %}class="active" aria-current="page"{% endif %}>History</a>
-                <a href="{{ url_for('pages.settings_page') }}" {% if ep == 'pages.settings_page' %}class="active" aria-current="page"{% endif %}>Settings</a>
+                {% if identity.shows_admin() %}<a href="{{ url_for('pages.settings_page') }}" {% if ep == 'pages.settings_page' %}class="active" aria-current="page"{% endif %}>Settings</a>{% endif %}
             </nav>
+            <div class="fx-mast-actions">{% with button_class = 'fx-btn-glass' %}{% include 'identity_login/_user.html' %}{% endwith %}</div>
         </header>
     </div>
 

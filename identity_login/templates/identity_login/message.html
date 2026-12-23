@@ -1,0 +1,10 @@
+{% extends "identity_login/_frame.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block card %}
+<h1>{{ title }}</h1>
+<p>{{ message }}</p>
+<p class="idl-actions">
+    {% if button %}<a class="idl-btn primary" href="/login">{{ identity.text('sign_in') }}</a>
+    {% else %}<a class="idl-btn" href="{{ url_for(identity.home) }}">{{ identity.text('back') }}</a>{% endif %}
+</p>
+{% endblock %}
